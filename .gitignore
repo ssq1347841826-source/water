@@ -1,0 +1,20 @@
+# 数据文件
+*.xlsx
+*.xls
+*.csv
+*.json
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# IDE
+.codebuddy/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
