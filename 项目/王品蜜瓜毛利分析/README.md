@@ -30,15 +30,27 @@
 
 ## 观远BI对照表
 
-| 数据层 | 表名 | ID |
-|--------|------|----|
-| ADS | ads_shangpin_maoli_monthly (门店月度单品毛利分析表) | ubb6bc2aa04f34693adb88f2 |
-| ADS | ads_lemeng_adjustment_reason (库存调整分析报表) | tbe6a71faf38547edb926dd5 |
-| DWD | dwd_lemeng_adjustment (库存调整事实表) | r47e1818d4b3640d0ae9250a |
-| ODS | ods_lemeng_adjustment_detail (库存调整单明细) | c5bfdf5b8d9cf4872b96db91 |
+| 数据层 | 表名 | ID | 用途 |
+|--------|------|----|------|
+| ADS | ads_shangpin_maoli_monthly | ubb6bc2aa04f34693adb88f2 | 月度毛利汇总（损耗金额来源） |
+| ADS | ads_lemeng_adjustment_reason | tbe6a71faf38547edb926dd5 | 库存调整分析报表 |
+| DWD | dwd_lemeng_adjustment | r47e1818d4b3640d0ae9250a | 库存调整事实表（含仓库层） |
+| DWD | dwd_lemeng_inventory_check | s71969a7fdf1440de8de7fc2 | **盘点单事实表（盘亏主因）** |
+| ODS | ods_lemeng_adjustment_detail | c5bfdf5b8d9cf4872b96db91 | 库存调整单明细 |
+| ODS | ods_lemeng_inventory_check_detail | v76759050907a48e08a6af07 | 库存盘点单明细 |
 
 ## 核心结论
 
-损耗¥141,440 吃掉销售毛利92%，是月毛利率从68.8%砸到5.6%的唯一原因。配送成本在财务口径下仅¥1,165（0.5%），影响可忽略。
+损耗¥141,440吃掉销售毛利92%，是月毛利率从68.8%砸到5.6%的唯一原因。
 
-损耗明细（调整单）仅覆盖128kg/¥8,052（1.5%），91%+的损耗来自ETL用期初+进货−销售−期末倒算的库存差额。
+**损耗来自月末盘点集中冲销，不是日常损耗失控。**
+
+```
+月末盘点盘亏(5/31)   7,510kg  ¥85,135  ← 87.8%, 197个门店同天盘点
+调整单(自然损耗+试吃)  227kg  ¥12,919  ← 日常仅此
+仓库检测+日常差异      109kg  ¥1,248
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+合计                 7,845kg  ¥99,302  (91.8%数量)
+```
+
+四个分部均匀分布（泉州2,331kg、台州2,301kg、温州2,289kg、杭州701kg），不是区域问题，是蜜瓜品类系统性损耗+月末集中记账模式。
